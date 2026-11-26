@@ -6,9 +6,9 @@ export function useData() {
   const [error, setError] = useState(null)
   useEffect(() => {
     if (cache) return
-    Promise.all(FILES.map(f => fetch(`./data/${f}.json`).then(r => { if (!r.ok) throw new Error(f); return r.json() })))
-      .then(arr => {
-        const d = Object.fromEntries(FILES.map((f, i) => [f, arr[i]]))
+    fetch('./data/all.json').then(r => { if (!r.ok) throw new Error('data/all.json'); return r.json() })
+      .then(d => {
+        FILES.forEach(f => { if (!d[f]) throw new Error('missing ' + f) })
         const cols = d.plays.cols
         d.playRows = d.plays.rows.map(r => Object.fromEntries(cols.map((c, i) => [c, r[i]])))
         cache = d; setData(d)

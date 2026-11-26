@@ -434,4 +434,11 @@ dump("blitz.json", blitz)
 dump("drives.json", drives)
 dump("players.json", players)
 dump("history.json", {"seasons": hist, "pace": pace, "lob_leaders": lob, "cur_leaders": cur_leaders})
+# single bundle the site loads in one request (individual files kept for easy reuse)
+bundle = {}
+for n in ["meta", "team", "weekly", "plays", "heat", "blitz", "drives", "players", "history"]:
+    bundle[n] = json.load(open(OUT / f"{n}.json"))
+with open(OUT / "all.json", "w") as f:
+    json.dump(bundle, f, separators=(",", ":"))
+print("wrote all.json", os.path.getsize(OUT / "all.json") // 1024, "KB")
 print("done. SEA", meta["record"], "through week", weeks_done)

@@ -2,7 +2,7 @@
 
 An open-source interactive explorer of the **2026 Seattle Seahawks defense**. It covers every snap, every opponent drive, all 32 defenses for league-rank context, and a Legion of Boom comparison. All of it is built from public, reproducible [nflverse](https://github.com/nflverse/nflverse-data) data.
 
-**Live site:** _see the repository "About" link_ · **License:** MIT
+**Live site:** https://seahawks-defense-explorer.vercel.app · **License:** MIT
 
 ![The Drive Graveyard](docs/screenshots/00-claim-drive-graveyard.png)
 
